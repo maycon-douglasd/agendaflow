@@ -1,5 +1,6 @@
 import styles from "./Home.module.css";
-import Button from "../components/Button/Button";
+import Button from "../../../components/Button/Button";
+import { Link } from "react-router-dom";
 
 function Home() {
     return (
@@ -9,9 +10,11 @@ function Home() {
                     <h1 className={styles.title}>AgendaFlow</h1>
                 </div>
 
-                <Button variant="secondary">
-                    Entrar
-                </Button>
+                <Link to="/login" className={styles.link}>
+                    <Button variant="secondary">
+                        Entrar
+                    </Button>
+                </Link>
             </header>
 
             <main>
@@ -22,9 +25,11 @@ function Home() {
                         Gerencie agendas, horários e atendimentos em um único lugar.
                     </p>
 
-                    <Button variant="primary">
-                        Novo Agendamento
-                    </Button>
+                    <Link to="/schedule" className={styles.link}>
+                        <Button variant="primary">
+                            Novo Agendamento
+                        </Button>
+                    </Link>
                 </section>
 
                 <section className={styles.agendas}>

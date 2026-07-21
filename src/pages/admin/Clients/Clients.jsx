@@ -7,6 +7,7 @@ import { getAppointments } from "../../../services/firebase/firestore";
 
 function Clients() {
   const [appointments, setAppointments] = useState([]);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     async function loadAppointments() {
@@ -38,15 +39,30 @@ function Clients() {
       }
     });
 
-    return Object.values(groupedClients).sort((a, b) =>
-      a.name.localeCompare(b.name)
-    );
-  }, [appointments]);
+    return Object.values(groupedClients)
+      .filter((client) => {
+        const term = search.toLowerCase();
+
+        return (
+          client.name.toLowerCase().includes(term) ||
+          client.phone.includes(search)
+        );
+      })
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [appointments, search]);
 
   return (
     <Layout>
       <div className={styles.container}>
         <h2 className={styles.title}>Clientes</h2>
+
+        <input
+          type="text"
+          placeholder="Buscar por nome ou telefone..."
+          className={styles.searchInput}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
 
         {clients.length === 0 ? (
           <p className={styles.empty}>Nenhum cliente encontrado.</p>

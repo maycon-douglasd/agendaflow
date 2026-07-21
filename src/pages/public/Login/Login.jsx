@@ -1,33 +1,60 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./Login.module.css";
 
 import Input from "../../../components/Input/Input";
 import Button from "../../../components/Button/Button";
+import Alert from "../../../components/Alert/Alert";
 import { login } from "../../../services/firebase/auth";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("");
+
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!message) return;
+
+    const timer = setTimeout(() => {
+      setMessage("");
+      setMessageType("");
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [message]);
+
+  function clearMessage() {
+    if (message) {
+      setMessage("");
+      setMessageType("");
+    }
+  }
 
   async function handleLogin(event) {
     event.preventDefault();
 
     if (!email || !password) {
-      alert("Preencha e-mail e senha.");
+      setMessage("Preencha e-mail e senha.");
+      setMessageType("error");
       return;
     }
 
     try {
       await login(email, password);
 
-      alert("Login realizado com sucesso!");
+      setMessage("Login realizado com sucesso!");
+      setMessageType("success");
 
-      navigate("/dashboard");
+      setTimeout(() => {
+        navigate("/dashboard");
+      }, 800);
     } catch (error) {
-      alert("E-mail ou senha inválidos.");
+      setMessage("E-mail ou senha inválidos.");
+      setMessageType("error");
       console.error(error);
     }
   }
@@ -41,13 +68,23 @@ function Login() {
           Faça login para acessar o painel administrativo.
         </p>
 
+        {message && (
+          <Alert
+            type={messageType}
+            message={message}
+          />
+        )}
+
         <form className={styles.form} onSubmit={handleLogin}>
           <Input
             label="E-mail"
             type="email"
             placeholder="Digite seu e-mail"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              clearMessage();
+              setEmail(e.target.value);
+            }}
           />
 
           <Input
@@ -55,7 +92,10 @@ function Login() {
             type="password"
             placeholder="Digite sua senha"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              clearMessage();
+              setPassword(e.target.value);
+            }}
           />
 
           <Button variant="primary">

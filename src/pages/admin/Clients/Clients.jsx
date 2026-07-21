@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 
 import Layout from "../../../components/Layout/Layout";
 import styles from "./Clients.module.css";
@@ -8,6 +8,7 @@ import { getAppointments } from "../../../services/firebase/firestore";
 function Clients() {
   const [appointments, setAppointments] = useState([]);
   const [search, setSearch] = useState("");
+  const [expandedClient, setExpandedClient] = useState(null);
 
   useEffect(() => {
     async function loadAppointments() {
@@ -51,6 +52,25 @@ function Clients() {
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [appointments, search]);
 
+  function toggleHistory(phone) {
+    setExpandedClient((current) => (current === phone ? null : phone));
+  }
+
+  function parseDate(date, time) {
+    if (!date) return new Date(0);
+
+    const [day, month, year] = date.split("/");
+    return new Date(`${year}-${month}-${day}T${time || "00:00"}`);
+  }
+
+  function getClientHistory(phone) {
+    return appointments
+      .filter((appointment) => appointment.phone === phone)
+      .sort(
+        (a, b) => parseDate(b.date, b.time) - parseDate(a.date, a.time)
+      );
+  }
+
   return (
     <Layout>
       <div className={styles.container}>
@@ -73,16 +93,60 @@ function Clients() {
                 <th>Nome</th>
                 <th>Telefone</th>
                 <th>Agendamentos</th>
+                <th>Ações</th>
               </tr>
             </thead>
 
             <tbody>
               {clients.map((client) => (
-                <tr key={client.phone}>
-                  <td>{client.name}</td>
-                  <td>{client.phone}</td>
-                  <td>{client.totalAppointments}</td>
-                </tr>
+                <Fragment key={client.phone}>
+                  <tr>
+                    <td>{client.name}</td>
+                    <td>{client.phone}</td>
+                    <td>{client.totalAppointments}</td>
+                    <td>
+                      <button
+                        className={styles.historyButton}
+                        onClick={() => toggleHistory(client.phone)}
+                      >
+                        {expandedClient === client.phone
+                          ? "Ocultar histórico"
+                          : "Ver histórico"}
+                      </button>
+                    </td>
+                  </tr>
+
+                  {expandedClient === client.phone && (
+                    <tr>
+                      <td colSpan={4}>
+                        <div className={styles.historyContainer}>
+                          {getClientHistory(client.phone).map((appointment, index) => (
+                            <div
+                              key={appointment.id || index}
+                              className={styles.historyCard}
+                            >
+                              <p>
+                                <strong>📅 Data:</strong> {appointment.date}
+                              </p>
+
+                              <p>
+                                <strong>⏰ Horário:</strong> {appointment.time}
+                              </p>
+
+                              <p>
+                                <strong>💼 Serviço:</strong> {appointment.service}
+                              </p>
+
+                              <p>
+                                <strong>📌 Status:</strong> {appointment.status}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
               ))}
             </tbody>
           </table>

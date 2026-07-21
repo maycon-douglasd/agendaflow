@@ -53,20 +53,6 @@
   background-color: var(--color-primary-hover);
 }
 
-.agendas {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: var(--spacing-xl);
-}
-
-.agendas h2 {
-  margin-bottom: var(--spacing-md);
-}
-
-.agendas p {
-  color: var(--color-text-light);
-}
-
 .link {
-    text-decoration: none;
+  text-decoration: none;
 }

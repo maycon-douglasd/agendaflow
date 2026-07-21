@@ -31,12 +31,6 @@ function Home() {
                         </Button>
                     </Link>
                 </section>
-
-                <section className={styles.agendas}>
-                    <h2>Agendas Disponíveis</h2>
-
-                    <p>Nenhuma agenda disponível no momento.</p>
-                </section>
             </main>
         </>
     );

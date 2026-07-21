@@ -60,8 +60,14 @@
   background: #1d4ed8;
 }
 
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
 .table {
   width: 100%;
+  min-width: 760px;
   border-collapse: collapse;
   background: #fff;
   border-radius: 10px;
@@ -113,10 +119,5 @@
 
   .clearButton {
     width: 100%;
-  }
-
-  .table {
-    display: block;
-    overflow-x: auto;
   }
 }

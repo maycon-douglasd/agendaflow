@@ -93,46 +93,48 @@ function Appointments() {
             Nenhum agendamento encontrado.
           </p>
         ) : (
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>Nome</th>
-                <th>Telefone</th>
-                <th>Serviço</th>
-                <th>Data</th>
-                <th>Horário</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {filteredAppointments.map((appointment) => (
-                <tr key={appointment.id}>
-                  <td>{appointment.name}</td>
-                  <td>{appointment.phone}</td>
-                  <td>{appointment.service}</td>
-                  <td>{appointment.date}</td>
-                  <td>{appointment.time}</td>
-                  <td>
-                    <select
-                      value={appointment.status}
-                      onChange={(e) =>
-                        handleStatusChange(
-                          appointment.id,
-                          e.target.value
-                        )
-                      }
-                    >
-                      <option>Agendado</option>
-                      <option>Confirmado</option>
-                      <option>Concluído</option>
-                      <option>Cancelado</option>
-                    </select>
-                  </td>
+          <div className={styles.tableWrapper}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Telefone</th>
+                  <th>Serviço</th>
+                  <th>Data</th>
+                  <th>Horário</th>
+                  <th>Status</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+
+              <tbody>
+                {filteredAppointments.map((appointment) => (
+                  <tr key={appointment.id}>
+                    <td>{appointment.name}</td>
+                    <td>{appointment.phone}</td>
+                    <td>{appointment.service}</td>
+                    <td>{appointment.date}</td>
+                    <td>{appointment.time}</td>
+                    <td>
+                      <select
+                        value={appointment.status}
+                        onChange={(e) =>
+                          handleStatusChange(
+                            appointment.id,
+                            e.target.value
+                          )
+                        }
+                      >
+                        <option>Agendado</option>
+                        <option>Confirmado</option>
+                        <option>Concluído</option>
+                        <option>Cancelado</option>
+                      </select>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </Layout>

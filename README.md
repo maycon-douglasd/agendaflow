@@ -1,6 +1,6 @@
 # AgendaFlow
 
-Sistema web de gerenciamento de agendamentos desenvolvido para facilitar o agendamento de serviços e o gerenciamento dos atendimentos por meio de um painel administrativo.
+Sistema web de gerenciamento de agendamentos desenvolvido para facilitar o agendamento de serviços e o gerenciamento de atendimentos por meio de um painel administrativo.
 
 O projeto foi desenvolvido com foco em organização, responsividade, experiência do usuário e boas práticas de desenvolvimento Front-end.
 
@@ -8,11 +8,13 @@ O projeto foi desenvolvido com foco em organização, responsividade, experiênc
 
 # Demonstração
 
-**Repositório GitHub:**
-> Adicionar após publicar.
+**Repositório GitHub**
 
-**Aplicação em produção (Deploy):**
-> Adicionar após realizar o deploy.
+https://github.com/maycon-douglasd/agendaflow
+
+**Aplicação em produção**
+
+https://agendaflow-alpha.vercel.app
 
 ---
 
@@ -37,7 +39,7 @@ O projeto foi desenvolvido com foco em organização, responsividade, experiênc
 
 ---
 
-# Tecnologias utilizadas
+# Tecnologias Utilizadas
 
 - React
 - Vite
@@ -51,31 +53,40 @@ O projeto foi desenvolvido com foco em organização, responsividade, experiênc
 
 ---
 
-# Ferramentas de IA utilizadas
+# Arquitetura
 
-Durante o desenvolvimento foram utilizadas ferramentas de Inteligência Artificial como apoio para:
+O projeto está organizado utilizando componentização, separação entre área pública e administrativa e integração com o Firebase.
 
-- planejamento da arquitetura;
-- revisão de código;
-- melhorias de componentes;
-- identificação de problemas;
-- sugestões de boas práticas;
-- auxílio na documentação.
+### Principais diretórios
 
-Ferramenta utilizada:
-
-- ChatGPT (OpenAI)
-
-Todas as decisões finais de implementação, organização do projeto, testes e validações foram realizadas manualmente.
+- **src/components** → Componentes reutilizáveis da interface
+- **src/pages** → Páginas da aplicação
+- **src/routes** → Gerenciamento das rotas
+- **src/services** → Serviços e integração com o Firebase
+- **src/styles** → Estilos globais da aplicação
 
 ---
 
-# Como executar o projeto
+# Inteligência Artificial no Desenvolvimento
+
+Durante o desenvolvimento foi utilizada a ferramenta **ChatGPT (OpenAI)** como apoio para:
+
+- planejamento da arquitetura;
+- revisão de código;
+- documentação;
+- discussão de soluções técnicas;
+- sugestões de boas práticas.
+
+A Inteligência Artificial foi utilizada apenas como ferramenta de apoio. Todas as decisões de arquitetura, implementação, testes, validações e organização do projeto foram realizadas pelo autor.
+
+---
+
+# Como Executar o Projeto
 
 ## Clonar o repositório
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
+git clone https://github.com/maycon-douglasd/agendaflow.git
 ```
 
 ## Entrar na pasta
@@ -96,7 +107,7 @@ npm install
 npm run dev
 ```
 
-## Gerar build de produção
+## Gerar a build de produção
 
 ```bash
 npm run build
@@ -110,46 +121,51 @@ npm run preview
 
 ---
 
-# Credenciais de acesso
+# Credenciais de Teste
 
-Para acessar o painel administrativo é necessário possuir um usuário cadastrado no Firebase Authentication.
+Para facilitar a avaliação do projeto, utilize as credenciais abaixo:
 
-Caso o projeto seja avaliado por terceiros, disponibilize um usuário de teste ou informe as credenciais abaixo:
+**E-mail**
 
-**E-mail:**
-```
-preencher
+```text
+admin@agendaflow.com
 ```
 
-**Senha:**
+**Senha**
+
+```text
+123456
 ```
-preencher
-```
+
+> Caso prefira utilizar outro usuário, basta criar uma nova conta através do Firebase Authentication.
 
 ---
 
-# Decisões técnicas
+# Decisões Técnicas
 
-Durante o desenvolvimento foram adotadas algumas decisões para manter o projeto organizado e escalável:
+Durante o desenvolvimento foram adotadas as seguintes práticas:
 
-- utilização de React com Vite para maior desempenho;
+- utilização do React com Vite para maior desempenho;
 - separação entre área pública e administrativa;
 - componentização da interface;
 - utilização de CSS Modules para isolamento dos estilos;
 - Firebase Authentication para autenticação;
 - Cloud Firestore para armazenamento dos dados;
-- React Router para gerenciamento das rotas;
+- React Router DOM para gerenciamento das rotas;
 - reutilização de componentes para reduzir duplicação de código;
-- foco em simplicidade, organização e manutenção.
+- foco em simplicidade, organização e facilidade de manutenção.
 
 ---
 
 # Responsividade
 
-A aplicação foi desenvolvida para funcionar em diferentes tamanhos de tela, incluindo computadores, tablets e dispositivos móveis.
+A aplicação foi desenvolvida para funcionar corretamente em diferentes tamanhos de tela, incluindo computadores, tablets e dispositivos móveis.
 
 ---
 
 # Autor
 
-Desenvolvido por **Maycon Douglas**.
+Desenvolvido por **Maycon Douglas**
+
+GitHub:
+https://github.com/maycon-douglasd

@@ -1,6 +1,7 @@
+
 # AgendaFlow
 
-Sistema web de gerenciamento de agendamentos desenvolvido para facilitar o agendamento de serviços e o gerenciamento de atendimentos por meio de um painel administrativo.
+Sistema web de gerenciamento de agendamentos desenvolvido para facilitar a marcação de serviços e o gerenciamento de atendimentos por meio de um painel administrativo.
 
 O projeto foi desenvolvido com foco em organização, responsividade, experiência do usuário e boas práticas de desenvolvimento Front-end.
 
@@ -27,7 +28,7 @@ https://agendaflow-alpha.vercel.app
 - Agendamento de serviços
 - Validação de campos
 - Bloqueio de horários já ocupados
-- Mensagens de sucesso e erro utilizando componente personalizado
+- Mensagens de sucesso e erro por meio de componente personalizado
 
 ## Área Administrativa
 
@@ -55,7 +56,7 @@ https://agendaflow-alpha.vercel.app
 
 # Arquitetura
 
-O projeto está organizado utilizando componentização, separação entre área pública e administrativa e integração com o Firebase.
+O projeto utiliza componentização e separação entre as áreas pública e administrativa, além de integração com os serviços do Firebase.
 
 ### Principais diretórios
 
@@ -69,15 +70,15 @@ O projeto está organizado utilizando componentização, separação entre área
 
 # Inteligência Artificial no Desenvolvimento
 
-Durante o desenvolvimento foi utilizada a ferramenta **ChatGPT (OpenAI)** como apoio para:
+Durante o desenvolvimento, o ChatGPT (OpenAI) foi utilizado como ferramenta de apoio em atividades como:
 
-- planejamento da arquitetura;
-- revisão de código;
-- documentação;
-- discussão de soluções técnicas;
-- sugestões de boas práticas.
+- Planejamento da arquitetura
+- Revisão de código
+- Documentação
+- Discussão de soluções técnicas
+- Sugestões de boas práticas
 
-A Inteligência Artificial foi utilizada apenas como ferramenta de apoio. Todas as decisões de arquitetura, implementação, testes, validações e organização do projeto foram realizadas pelo autor.
+A implementação, as decisões técnicas, os testes, as validações e a organização do projeto foram conduzidos pelo autor, utilizando a inteligência artificial como apoio ao processo de desenvolvimento.
 
 ---
 
@@ -121,45 +122,35 @@ npm run preview
 
 ---
 
-# Credenciais de Teste
+# Acesso à Área Administrativa
 
-Para facilitar a avaliação do projeto, utilize as credenciais abaixo:
+A autenticação da aplicação utiliza o Firebase Authentication.
 
-**E-mail**
+Para acessar a área administrativa, é necessário utilizar uma conta cadastrada e configurada no Firebase Authentication.
 
-```text
-admin@agendaflow.com
-```
-
-**Senha**
-
-```text
-123456
-```
-
-> Caso prefira utilizar outro usuário, basta criar uma nova conta através do Firebase Authentication.
+**Importante:** não publique senhas, credenciais de usuários ou informações privadas no repositório.
 
 ---
 
 # Decisões Técnicas
 
-Durante o desenvolvimento foram adotadas as seguintes práticas:
+Durante o desenvolvimento, foram adotadas as seguintes práticas:
 
-- utilização do React com Vite para maior desempenho;
-- separação entre área pública e administrativa;
-- componentização da interface;
-- utilização de CSS Modules para isolamento dos estilos;
-- Firebase Authentication para autenticação;
-- Cloud Firestore para armazenamento dos dados;
-- React Router DOM para gerenciamento das rotas;
-- reutilização de componentes para reduzir duplicação de código;
-- foco em simplicidade, organização e facilidade de manutenção.
+- Utilização do React com Vite para estruturação da aplicação.
+- Separação entre área pública e administrativa.
+- Componentização da interface.
+- CSS Modules para isolamento dos estilos.
+- Firebase Authentication para autenticação de usuários.
+- Cloud Firestore para armazenamento dos dados.
+- React Router DOM para gerenciamento das rotas.
+- Reutilização de componentes para reduzir duplicação de código.
+- Organização do projeto com foco em manutenção e evolução.
 
 ---
 
 # Responsividade
 
-A aplicação foi desenvolvida para funcionar corretamente em diferentes tamanhos de tela, incluindo computadores, tablets e dispositivos móveis.
+A aplicação foi desenvolvida para se adaptar a diferentes tamanhos de tela, incluindo computadores, tablets e dispositivos móveis.
 
 ---
 
@@ -167,5 +158,6 @@ A aplicação foi desenvolvida para funcionar corretamente em diferentes tamanho
 
 Desenvolvido por **Maycon Douglas**
 
-GitHub:
+**GitHub:**
+
 https://github.com/maycon-douglasd
